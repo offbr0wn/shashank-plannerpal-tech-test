@@ -99,4 +99,7 @@ If you have time, or just want to show a bit more of how you think, consider the
 
 ## Candidate notes and feedback
 
-Feel free to write up any of your thoughts, feedback or future improvements you would like to do here.
+- To add more files to the project, i would place it in the src directory under a folder structure.
+- If i had more time, i would add a loading state  where i would be able to disable the button while loading.
+- To make sure that it will work in a production environment, i would add manual testing and unit tests.
+- To improve the search feature i would add debounce which limits the number of requests made to the server.

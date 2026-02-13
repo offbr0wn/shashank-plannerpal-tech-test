@@ -1,14 +1,32 @@
-import { useState } from 'react';
-import { fetchCarById } from './services/api';
-import './App.css';
+import { useState } from "react";
+import { fetchCarById } from "./services/api";
+import "./App.css";
+import type { Car } from "./types";
 
 function App() {
-  // example id - note abc-def-[001 -> 020] eg - "abc-def-001", "abc-def-002" etc 
-  const [carId, setCarId] = useState('');
-  const [car, setCar] = useState(null);
+  const [carId, setCarId] = useState("");
+  const [car, setCar] = useState<Car | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  // Tired to use .then  .catch but was more effective with try catch with await async
 
+  // console.log(
+  //   fetchCarById("abc-def-001")
+  //     .then((res) => console.log(res))
+  //     .catch((error) => console.error(error)),
+  // );
   const handleSearch = async () => {
-    // TODO: Call fetchCarById with the carId and update the state accordingly.
+    // Clears the previous error
+    setError(null);
+    try {
+      const carDetails = await fetchCarById(carId);
+      setCar(carDetails);
+    } catch (error) {
+      console.error(error);
+      // Sets the error message
+      setError(error as string);
+      // Sets the car to null
+      setCar(null);
+    }
   };
 
   return (
@@ -25,6 +43,45 @@ function App() {
         <button onClick={handleSearch}>Search</button>
       </div>
       {/* TODO: Handle the different states below — loading, error, and displaying the car */}
+      {car && !error && (
+        <div>
+          <h2>
+            {car.make} {car.model}
+          </h2>
+
+          <div>
+            <div>
+              <strong>ID:</strong> {car.id}
+            </div>
+            <div>
+              <strong>Year:</strong> {car.age}
+            </div>
+            <div>
+              <strong>Mileage:</strong> {car.mileage.toLocaleString()} miles
+            </div>
+            <div>
+              <strong>Colour:</strong> {car.colour}
+            </div>
+            <div>
+              <strong>Fuel Type:</strong> {car.fuelType}
+            </div>
+            <div>
+              <strong>Cost:</strong> £{car.cost.toLocaleString()}
+            </div>
+            <div>
+              <strong>Description:</strong> {car.description}
+            </div>
+          </div>
+          {car.damage && (
+            <>
+              <strong>Damage: </strong>
+              {car.damage}
+            </>
+          )}
+        </div>
+      )}
+      {/* Only shows if error is not null */}
+      {error && <h1 className="error">Car not found, Please try again</h1>}
     </div>
   );
 }
