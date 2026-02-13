@@ -227,9 +227,10 @@ const cars: any = {
 export const DB = {
   getCarById: async (id: string): Promise<any> => {
     await new Promise((resolve) => setTimeout(resolve, 500));
+    
     return cars[id] ?? null;
   },
-  getAllCars: async (search: any) => {
+  getAllCars: async (search: string ) => {
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     // comment this out when creating the getCars function - but put it back in when doing the routing challenge

@@ -67,3 +67,10 @@ If you have time, or just want to show a bit more of how you think, consider the
 ## Candidate notes and feedback
 
 Feel free to write up any of your thoughts, feedback or future improvements you would like to do here.
+
+### Candidate Notes
+
+- To further improve the api , could implement rate limiting to prevent abuse requesting to the api
+- In the future, i would like to implement enhanced search functionality by narrowing it down to more specific fields
+- Also can create a react page which will have search field to take input from user rather than using it in as a search query
+- Can you Zod to validate the input of the search field
